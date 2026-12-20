@@ -1,0 +1,35 @@
+name: MathFold Demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: demo
+      - uses: actions/configure-pages@v5
+      - name: Stage only the standalone demo
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp demo/{index.html,demo.css,lessons.js,demo.js,notebook.svg} "$RUNNER_TEMP/site/"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學數學 - 學習首頁</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        surface: {
+                            50: '#FDFDFC',
+                            100: '#F4F1EB', // 主背景
+                            200: '#E8E3DA',
+                            300: '#D5CEC0',
+                        },
+                        ink: {
+                            900: '#2C2B29',
+                            600: '#63615C',
+                            400: '#9E9A93',
+                        },
+                        clay: {
+                            100: '#F6EAE6',
+                            500: '#D08870', // 主按鈕/強調 (陶土)
+                            600: '#BA725B',
+                        },
+                        slate: { // 替換綠色的新 AI/輔助色：莫蘭迪灰藍/板岩色
+                            50: '#F0F3F5',
+                            100: '#E1E7EA',
+                            200: '#C4D1D6',
+                            500: '#758D99', 
+                            600: '#5C7480',
+                        },
+                        mustard: {
+                            500: '#D4A35B', // 點綴色 (芥末黃)
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+                        number: ['"Inter"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(44, 43, 41, 0.05)',
+                        'float': '0 10px 30px -5px rgba(44, 43, 41, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-image: radial-gradient(#D5CEC0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover-lift:hover { transform: translateY(-4px); }
+    </style>
+</head>
+<body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen py-8 px-4 md:px-8 flex justify-center">
+
+    <div class="w-full max-w-6xl">
+        
+        <!-- 頂部 Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-clay-500 text-white flex items-center justify-center shadow-lg shadow-clay-500/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-ink-900 tracking-wide">小學數學訓練營</h1>
+                    <p class="text-sm text-ink-600">讓思考成為一種習慣</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 bg-white px-4 py-2 rounded-2xl border border-surface-200 shadow-soft">
+                    <span class="text-ink-600 text-sm font-medium">本週累積：</span>
+                    <span class="text-mustard-500 font-bold font-number flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        120 積分
+                    </span>
+                </div>
+                <button class="w-12 h-12 rounded-2xl bg-surface-200 text-ink-600 flex items-center justify-center hover:bg-surface-300 smooth-transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- 左側：主要模式選擇 -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+                <h2 class="text-2xl font-bold text-ink-900 mb-2">選擇學習模式</h2>
+                
+                <!-- 綜合訓練 (主打) -->
+                <div class="bg-white rounded-3xl p-8 shadow-soft border border-surface-200 relative overflow-hidden group hover:shadow-float hover:border-clay-500/50 smooth-transition cursor-pointer hover-lift">
+                    <div class="absolute right-0 top-0 w-48 h-48 bg-clay-100 rounded-bl-[150px] -z-0 opacity-60 group-hover:scale-110 smooth-transition"></div>
+                    <div class="relative z-10 flex justify-between items-center">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-clay-100 text-clay-600 px-3 py-1 rounded-lg text-sm font-bold tracking-widest">HOT</span>
+                                <span class="text-ink-600 text-sm font-medium">全方位能力檢測</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-ink-900 mb-3">綜合能力訓練</h3>
+                            <p class="text-ink-600 max-w-md leading-relaxed mb-6">從所有單元中隨機抽取題目，幫助你進行全方位的實力診斷，找出需要加強的環節。</p>
+                            <button class="bg-clay-500 text-white px-8 py-3 rounded-2xl font-bold tracking-wide hover:bg-clay-600 smooth-transition shadow-md shadow-clay-500/20 inline-flex items-center gap-2">
+                                開始綜合測驗
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <div class="hidden sm:block">
+                            <!-- 裝飾性圖示 -->
+                            <div class="w-32 h-32 bg-clay-50 rounded-full flex items-center justify-center border-8 border-white shadow-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" class="text-clay-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 網格：AI 模式 & 學習報告 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- AI 導師模式 -->
+                    <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 relative overflow-hidden group hover:shadow-float smooth-transition cursor-pointer hover-lift">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-500 text-white flex items-center justify-center mb-5 shadow-sm shadow-slate-500/20">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink-900 mb-2">AI 專屬導師解題</h3>
+                        <p class="text-ink-600 text-sm leading-relaxed mb-6">遇到卡關的題目？讓 AI 導師一步步引導你思考，而不是直接給你答案。</p>
+                        <span class="text-slate-600 font-bold text-sm flex items-center gap-1 group-hover:gap-2 smooth-transition">
+                            進入導師模式 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </div>
+
+                    <!-- 學習報告 -->
+                    <div class="bg-white rounded-3xl p-8 border border-surface-200 shadow-soft relative overflow-hidden group hover:shadow-float hover:border-mustard-500/50 smooth-transition cursor-pointer hover-lift">
+                        <div class="w-12 h-12 rounded-2xl bg-mustard-500/20 text-mustard-500 flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink-900 mb-2">查看學習分析報告</h3>
+                        <p class="text-ink-600 text-sm leading-relaxed mb-6">檢視你過去的答題狀況，看看自己的強項與弱項在哪裡。</p>
+                        <span class="text-mustard-600 font-bold text-sm flex items-center gap-1 group-hover:gap-2 smooth-transition">
+                            查看報告 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：單元練習列表 -->
+            <div class="lg:col-span-4 flex flex-col gap-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-2xl font-bold text-ink-900">分單元練習</h2>
+                    <div class="relative">
+                        <select id="gradeSelect" class="appearance-none bg-surface-200 border-none text-ink-900 text-sm font-bold rounded-xl pl-4 pr-10 py-2 focus:outline-none focus:ring-2 focus:ring-clay-500/50 cursor-pointer smooth-transition hover:bg-surface-300">
+                            <option value="1">一年級</option>
+                            <option value="2">二年級</option>
+                            <option value="3">三年級</option>
+                            <option value="4">四年級</option>
+                            <option value="5" selected>五年級</option>
+                            <option value="6">六年級</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-ink-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 加入 flex-1 讓外層自適應剩餘空間，min-h-[400px] 確保不會縮太小 -->
+                <div class="bg-white rounded-3xl border border-surface-200 shadow-soft overflow-hidden flex flex-col h-[520px]">
+                    <div id="unitListContainer" class="overflow-y-auto p-3 space-y-2 custom-scrollbar flex-1 relative">
+                        <!-- 內容會由 JS 動態生成 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const gradeSelect = document.getElementById('gradeSelect');
+        const unitListContainer = document.getElementById('unitListContainer');
+
+        // 使用 API 取得單元資料
+        async function fetchUnitsFromAPI() {
+            try {
+                // 這裡呼叫後端 API 取得綜合練習的題目結構，藉此推導出有哪些單元
+                const response = await fetch(location.protocol === 'file:' ? 'http://localhost:3000/api/questions' : '/api/questions');
+                if (!response.ok) throw new Error('API fetch failed');
+                
+                const data = await response.json();
+                
+                // 解析返回的 units 物件來建立單元列表
+                if (data && data.units) {
+                    const unitKeys = Object.keys(data.units);
+                    const dynamicUnits = unitKeys.map((key, index) => {
+                        // 將單元鍵值 (如 unit1, unit2) 轉成可讀標題
+                        const titles = ['整數四則運算', '因數與倍數', '分數與小數', '幾何圖形與面積', '時間與重量計算', '代數與方程式', '統計與機率'];
+                        return {
+                            id: index + 1,
+                            unitKey: key, // 用於後續發送特定單元請求
+                            title: titles[index % titles.length] + (index >= titles.length ? ` (進階 ${index + 1})` : ''),
+                            questions: data.units[key].length || 10,
+                            isLast: index === 2 // 示範：標記上次練習
+                        };
+                    });
+                    
+                    return dynamicUnits;
+                }
+                return [];
+            } catch (error) {
+                console.error("無法取得單元資料，使用備用假資料", error);
+                // API 失敗時的回退方案
+                return generateFallbackUnits(7); 
+            }
+        }
+
+        function generateFallbackUnits(count) {
+             const units = [];
+            const unitTitles = ['整數四則運算', '因數與倍數', '分數與小數', '幾何圖形與面積', '時間與重量計算', '代數與方程式', '統計與機率'];
+            
+            for (let i = 1; i <= count; i++) {
+                units.push({
+                    id: i,
+                    title: unitTitles[(i - 1) % unitTitles.length] + (i > unitTitles.length ? ` (進階 ${i})` : ''),
+                    questions: 10,
+                    isLast: i === 3 
+                });
+            }
+            return units;
+        }
+
+        async function renderUnits(grade) {
+            unitListContainer.innerHTML = `
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-clay-500"></div>
+                </div>
+            `;
+
+            let units = [];
+            
+            // 目前只實作五年級有資料
+            if (grade === '5') {
+                 units = await fetchUnitsFromAPI();
+            }
+
+            unitListContainer.innerHTML = '';
+
+            if (!units || units.length === 0) {
+                unitListContainer.innerHTML = `
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
+                        <div class="w-16 h-16 rounded-2xl bg-surface-200 text-ink-400 flex items-center justify-center mb-4 shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        </div>
+                        <h4 class="font-bold text-ink-900 mb-2">等待開放中</h4>
+                        <p class="text-sm text-ink-600 leading-relaxed">這個年級的課程內容正在準備中，<br>敬請期待未來的更新！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            units.forEach(unit => {
+                if (unit.isLast) {
+                    unitListContainer.innerHTML += `
+                        <div class="p-4 rounded-2xl bg-surface-100 border border-surface-200 cursor-pointer flex items-center justify-between group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-clay-500 text-white font-number font-bold flex items-center justify-center">${unit.id}</div>
+                                <div>
+                                    <h4 class="font-bold text-clay-600">${unit.title} <span class="ml-2 text-[10px] bg-clay-100 text-clay-600 px-2 py-0.5 rounded-full font-medium align-middle">上次練習</span></h4>
+                                    <p class="text-xs text-ink-600 font-number mt-0.5">${unit.questions} questions</p>
+                                </div>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="text-clay-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </div>
+                    `;
+                } else {
+                    unitListContainer.innerHTML += `
+                        <div class="p-4 rounded-2xl hover:bg-surface-100 cursor-pointer smooth-transition border border-transparent hover:border-surface-200 flex items-center justify-between group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-surface-200 text-ink-600 font-number font-bold flex items-center justify-center group-hover:bg-clay-100 group-hover:text-clay-600 smooth-transition">${unit.id}</div>
+                                <div>
+                                    <h4 class="font-bold text-ink-900">${unit.title}</h4>
+                                    <p class="text-xs text-ink-400 font-number mt-0.5">${unit.questions} questions</p>
+                                </div>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="text-surface-300 group-hover:text-clay-500 smooth-transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        gradeSelect.addEventListener('change', (e) => {
+            renderUnits(e.target.value);
+        });
+
+        // Initialize
+        renderUnits(gradeSelect.value);
+    </script>
+</body>
+</html>

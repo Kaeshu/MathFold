@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學數學 - 學習分析報告</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        surface: {
+                            50: '#FDFDFC',
+                            100: '#F4F1EB', // 主背景
+                            200: '#E8E3DA',
+                            300: '#D5CEC0',
+                        },
+                        ink: {
+                            900: '#2C2B29',
+                            600: '#63615C',
+                            400: '#9E9A93',
+                        },
+                        clay: {
+                            100: '#F6EAE6',
+                            500: '#D08870', // 主按鈕/強調 (陶土)
+                            600: '#BA725B',
+                        },
+                        slate: { // 替換綠色的新 AI/輔助色：莫蘭迪灰藍/板岩色
+                            50: '#F0F3F5',
+                            100: '#E1E7EA',
+                            200: '#C4D1D6',
+                            500: '#758D99', 
+                            600: '#5C7480',
+                        },
+                        mustard: {
+                            500: '#D4A35B', // 點綴色 (芥末黃)
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+                        number: ['"Inter"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(44, 43, 41, 0.05)',
+                        'float': '0 10px 30px -5px rgba(44, 43, 41, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-image: radial-gradient(#D5CEC0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen py-8 px-4 md:px-8 flex justify-center">
+
+    <div class="w-full max-w-5xl">
+        
+        <!-- 頂部導航 -->
+        <header class="flex justify-between items-center mb-8">
+            <button class="flex items-center gap-2 text-ink-600 hover:text-clay-500 smooth-transition font-medium bg-white px-4 py-2 rounded-2xl shadow-soft border border-surface-200">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                返回首頁
+            </button>
+            <div class="flex items-center gap-2 font-bold text-ink-900 px-4 py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="text-mustard-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                學習分析報告
+            </div>
+        </header>
+
+        <main class="flex flex-col gap-6">
+            
+            <!-- 頂部數據總覽 (三格) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 總正確率 -->
+                <div class="bg-white rounded-3xl p-6 shadow-soft border border-surface-200 flex flex-col items-center justify-center text-center">
+                    <span class="text-ink-600 text-sm font-bold tracking-widest mb-2">總正確率</span>
+                    <div class="text-5xl font-number font-bold text-ink-900 mb-1">
+                        75.5<span class="text-2xl text-ink-400">%</span>
+                    </div>
+                    <span class="text-xs text-slate-500 bg-slate-50 px-2 py-1 rounded-md">比上週提升 5%</span>
+                </div>
+                
+                <!-- 強項單元 -->
+                <div class="bg-white rounded-3xl p-6 shadow-soft border border-surface-200 flex flex-col items-center justify-center text-center">
+                    <span class="text-ink-600 text-sm font-bold tracking-widest mb-3">表現最佳單元</span>
+                    <div class="w-12 h-12 rounded-full bg-clay-100 text-clay-600 flex items-center justify-center mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <span class="font-bold text-ink-900 text-lg">整數乘除</span>
+                </div>
+
+                <!-- 待加強單元 -->
+                <div class="bg-white rounded-3xl p-6 shadow-soft border border-surface-200 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-surface-50/50"></div>
+                    <div class="relative z-10">
+                        <span class="text-ink-600 text-sm font-bold tracking-widest mb-3 block">待加強單元</span>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <span class="bg-surface-200 text-ink-900 px-3 py-1.5 rounded-lg text-sm font-bold">分數加減</span>
+                            <span class="bg-surface-200 text-ink-900 px-3 py-1.5 rounded-lg text-sm font-bold">幾何圖形</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI 專屬學習建議信 -->
+            <div class="bg-slate-50 rounded-3xl p-8 md:p-10 shadow-soft border border-slate-200 mt-2 relative overflow-hidden">
+                <!-- 裝飾 -->
+                <div class="absolute right-0 top-0 w-32 h-32 bg-slate-200/30 rounded-bl-[100px] -z-0"></div>
+                
+                <div class="relative z-10 flex flex-col gap-6">
+                    <div class="flex items-center gap-4 border-b border-slate-200/60 pb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-500 text-white flex items-center justify-center shadow-md shadow-slate-500/20">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-ink-900">AI 導師的專屬信件</h3>
+                            <p class="text-sm text-slate-600 font-medium">基於你最近的 50 題答題記錄分析</p>
+                        </div>
+                    </div>
+
+                    <!-- 信件內容 -->
+                    <div class="prose prose-p:leading-loose prose-p:text-ink-900 prose-strong:text-slate-600 font-sans text-lg">
+                        <p>你好！我是你的 AI 數學導師，這週辛苦了！</p>
+                        <p>我發現你在<strong>「整數乘除」</strong>單元表現得非常出色，幾乎不會出錯，計算速度也很快，請繼續保持這個優勢！</p>
+                        
+                        <div class="bg-white/80 p-5 rounded-2xl border-l-4 border-clay-500 my-6 shadow-sm">
+                            <h4 class="font-bold text-ink-900 text-base mb-2">需要留意的地方</h4>
+                            <p class="text-base text-ink-600 m-0">不過，在處理<strong>「分數加減」</strong>時，偶爾會忘記先「通分」就直接相加，導致答案不正確。下次遇到不同分母的分數時，記得先幫它們找到相同的「分母朋友」喔！</p>
+                        </div>
+
+                        <p>另外，關於<strong>「幾何圖形」</strong>，看起來面積公式還不太熟練。建議我們這週末可以先專注複習「三角形」與「梯形」的面積計算。</p>
+                        <p>不用擔心，我們一步一步慢慢來，數學其實很有趣的。準備好開始今天的練習了嗎？</p>
+                    </div>
+
+                    <!-- 快速行動按鈕 -->
+                    <div class="mt-4 pt-6 border-t border-slate-200/60 flex flex-wrap gap-4">
+                        <button class="bg-clay-500 text-white px-6 py-3 rounded-2xl font-bold tracking-wide hover:bg-clay-600 smooth-transition shadow-md shadow-clay-500/20">
+                            去複習「分數加減」
+                        </button>
+                        <button class="bg-white text-ink-600 border border-surface-200 px-6 py-3 rounded-2xl font-bold tracking-wide hover:bg-surface-100 smooth-transition shadow-sm">
+                            進行綜合測驗
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

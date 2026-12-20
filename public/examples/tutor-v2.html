@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學數學 - AI 導師解題 v2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        surface: {
+                            50: '#FDFDFC',
+                            100: '#F4F1EB',
+                            200: '#E8E3DA',
+                            300: '#D5CEC0',
+                        },
+                        ink: {
+                            900: '#2C2B29',
+                            600: '#63615C',
+                            400: '#9E9A93',
+                        },
+                        clay: {
+                            100: '#F6EAE6',
+                            500: '#D08870',
+                            600: '#BA725B',
+                        },
+                        moss: {
+                            50: '#F0F3EF',
+                            100: '#E1E6DD',
+                            200: '#C2CCC0',
+                            500: '#84967A',
+                            600: '#6F8065',
+                        },
+                        mustard: {
+                            500: '#D4A35B',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+                        number: ['"Inter"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(44, 43, 41, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-image: radial-gradient(#D5CEC0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .smooth-transition { transition: all 0.25s ease; }
+        
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D5CEC0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9E9A93; }
+    </style>
+</head>
+<body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen flex flex-col items-center py-6 px-4 md:px-8">
+
+    <!-- 頂部導航 -->
+    <header class="w-full max-w-6xl flex justify-between items-center mb-6">
+        <button class="flex items-center gap-2 text-ink-600 hover:text-clay-500 smooth-transition font-medium bg-white px-4 py-2 rounded-2xl shadow-soft border border-surface-200">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            返回練習
+        </button>
+        <div class="flex items-center gap-2 font-bold text-moss-600 bg-moss-50 px-4 py-2 rounded-2xl border border-moss-200 shadow-soft">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            AI 專屬導師
+        </div>
+    </header>
+
+    <!-- 核心佈局：雙欄 -->
+    <main class="w-full max-w-6xl flex flex-col lg:flex-row gap-6 h-[calc(100vh-120px)]">
+        
+        <!-- 左側：題目與學生思考區 -->
+        <div class="w-full lg:w-5/12 flex flex-col gap-6 h-full">
+            
+            <!-- 題目卡片 -->
+            <div class="bg-surface-50 rounded-3xl p-6 md:p-8 shadow-soft border border-surface-200 flex-shrink-0 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-32 h-32 bg-mustard-500/10 rounded-full blur-2xl"></div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-2 h-6 bg-clay-500 rounded-full"></span>
+                    <h2 class="text-sm text-ink-600 font-bold tracking-widest">當前題目</h2>
+                </div>
+                <p class="text-xl leading-relaxed font-medium text-ink-900 relative z-10">
+                    哥哥買了一台腳踏車，原價是 <span class="inline-block bg-surface-200 px-2 py-0.5 rounded-md font-number mx-1 text-ink-900">2400</span> 元。現在商店打 <span class="inline-block bg-surface-200 px-2 py-0.5 rounded-md font-number mx-1 text-ink-900">8</span> 折，請問哥哥實際上花了多少元？
+                </p>
+            </div>
+
+            <!-- 學生輸入區 -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-soft border border-surface-200 flex flex-col flex-grow relative overflow-hidden focus-within:border-clay-500 focus-within:ring-4 focus-within:ring-clay-100 smooth-transition">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm text-ink-600 font-bold tracking-widest">我的思考過程</h2>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="text-clay-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                </div>
+                <textarea class="w-full bg-transparent border-none resize-none focus:ring-0 focus:outline-none text-lg leading-relaxed text-ink-900 placeholder-ink-400 flex-grow" placeholder="寫下你的想法，例如：我覺得應該是 2400 減掉 8..."></textarea>
+                
+                <div class="mt-4 flex justify-end">
+                    <button class="bg-clay-500 text-white px-6 py-3 rounded-2xl font-bold tracking-wide hover:bg-clay-600 smooth-transition shadow-lg shadow-clay-500/20 flex items-center gap-2">
+                        請老師幫忙看看
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右側：AI 解析區 (增強視覺結構) -->
+        <div class="w-full lg:w-7/12 bg-moss-50 rounded-3xl border border-moss-200 shadow-soft flex flex-col h-full overflow-hidden">
+            
+            <!-- AI Header -->
+            <div class="bg-white border-b border-moss-100 px-8 py-5 flex items-center gap-4 flex-shrink-0 z-10">
+                <div class="w-12 h-12 rounded-2xl bg-moss-500 flex items-center justify-center text-white shadow-md shadow-moss-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-ink-900 text-lg">AI 學習引導</h3>
+                    <p class="text-sm text-moss-600 flex items-center gap-2">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-moss-500 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-moss-500"></span>
+                        </span>
+                        為你解析中...
+                    </p>
+                </div>
+            </div>
+
+            <!-- AI 內容捲動區 -->
+            <div class="flex-grow overflow-y-auto p-8 flex flex-col gap-6">
+                
+                <!-- 引言 -->
+                <div class="text-lg text-ink-900 leading-relaxed">
+                    你好！這題其實不難，我們一步一步來看看：<br>
+                    首先，我們要知道<strong class="text-moss-600">「打 8 折」</strong>是什麼意思？
+                </div>
+
+                <!-- 重點觀念卡片 -->
+                <div class="bg-white rounded-2xl p-5 border border-moss-200 shadow-sm flex gap-4 items-start">
+                    <div class="w-8 h-8 rounded-full bg-mustard-500/20 text-mustard-500 flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-ink-900 font-medium leading-relaxed m-0">
+                            打 8 折就代表只要付原價的 <span class="font-number font-bold text-moss-600">80%</span> (也就是 <span class="font-number font-bold text-moss-600">8/10</span> 或 <span class="font-number font-bold text-moss-600">0.8</span>)。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 步驟 1 -->
+                <div class="relative pl-6 border-l-2 border-moss-200 py-2">
+                    <div class="absolute -left-[17px] top-2 w-8 h-8 rounded-full bg-moss-100 border-4 border-moss-50 flex items-center justify-center text-xs font-bold text-moss-600 font-number">1</div>
+                    <h4 class="font-bold text-ink-900 mb-2">第一步：先算整數乘法</h4>
+                    <p class="text-ink-600 leading-relaxed">我們可以先把 <span class="font-number font-medium">2400</span> 乘以 <span class="font-number font-medium">8</span>：</p>
+                    <div class="bg-white/60 p-3 rounded-xl mt-2 font-number font-medium text-lg text-ink-900">
+                        24 × 8 = 192 <br>
+                        <span class="text-moss-600">所以</span> 2400 × 8 = 19200
+                    </div>
+                </div>
+
+                <!-- 步驟 2 -->
+                <div class="relative pl-6 border-l-2 border-moss-200 py-2">
+                    <div class="absolute -left-[17px] top-2 w-8 h-8 rounded-full bg-moss-100 border-4 border-moss-50 flex items-center justify-center text-xs font-bold text-moss-600 font-number">2</div>
+                    <h4 class="font-bold text-ink-900 mb-2">第二步：處理小數點</h4>
+                    <p class="text-ink-600 leading-relaxed">因為是乘以 <span class="font-number font-medium">0.8</span>（有一位小數），所以我們把剛剛算出來的 <span class="font-number font-medium">19200</span> 去掉一個零：</p>
+                    <div class="bg-white/60 p-3 rounded-xl mt-2 font-number font-medium text-2xl text-ink-900 text-center tracking-widest">
+                        1920
+                    </div>
+                </div>
+
+                <!-- 結論 -->
+                <div class="bg-moss-500 text-white rounded-2xl p-6 shadow-md mt-2 flex items-center gap-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <p class="text-lg font-medium m-0">所以哥哥實際上花了 <strong class="font-number text-xl">1920</strong> 元！折扣通常是乘法喔。</p>
+                </div>
+
+            </div>
+
+            <!-- 底部回饋 -->
+            <div class="bg-white border-t border-moss-100 px-8 py-5 flex items-center justify-between flex-shrink-0">
+                <span class="text-sm font-medium text-ink-600">這個解釋清楚嗎？</span>
+                <div class="flex gap-3">
+                    <button class="px-5 py-2 bg-moss-50 text-moss-600 border border-moss-200 hover:bg-moss-500 hover:text-white rounded-xl text-sm font-bold smooth-transition shadow-sm">
+                        很清楚！
+                    </button>
+                    <button class="px-5 py-2 bg-surface-50 text-ink-600 border border-surface-200 hover:bg-surface-200 rounded-xl text-sm font-bold smooth-transition shadow-sm">
+                        還有點不懂
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學數學 - 選擇題練習 v2</title>
+    <!-- 引入當代無襯線字體 Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        surface: {
+                            50: '#FDFDFC', // 極淺米白
+                            100: '#F4F1EB', // 溫暖背景
+                            200: '#E8E3DA', // 邊框/次要背景
+                            300: '#D5CEC0', // 深邊框
+                        },
+                        ink: {
+                            900: '#2C2B29', // 主文字
+                            600: '#63615C', // 次要文字
+                            400: '#9E9A93', // 佔位符
+                        },
+                        clay: {
+                            100: '#F6EAE6',
+                            500: '#D08870', // 主按鈕
+                            600: '#BA725B', // Hover
+                        },
+                        moss: {
+                            50: '#F0F3EF',
+                            100: '#E1E6DD',
+                            500: '#84967A', // 成功/綠色提示
+                            600: '#6F8065',
+                        },
+                        mustard: {
+                            500: '#D4A35B', // 點綴色
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+                        number: ['"Inter"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(44, 43, 41, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            /* 輕微的點狀背景紋理增加豐富度 */
+            background-image: radial-gradient(#D5CEC0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .smooth-transition { transition: all 0.25s ease; }
+    </style>
+</head>
+<body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen flex justify-center py-8 px-4 md:px-8">
+
+    <!-- 整體容器：包含側邊欄與主要內容 -->
+    <div class="w-full max-w-6xl flex flex-col md:flex-row gap-8">
+        
+        <!-- 左側：題目導航側邊欄 (增加豐富度) -->
+        <aside class="w-full md:w-64 flex-shrink-0">
+            <div class="bg-surface-50 rounded-3xl p-6 shadow-soft border border-surface-200 sticky top-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-clay-100 text-clay-500 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-ink-900 text-lg">分數與小數</h2>
+                        <p class="text-sm text-ink-600">單元 3</p>
+                    </div>
+                </div>
+                
+                <!-- 題號網格 -->
+                <div class="grid grid-cols-5 gap-2 mb-6">
+                    <!-- 已答對 -->
+                    <div class="aspect-square rounded-xl bg-moss-500 text-white flex items-center justify-center text-sm font-number font-medium">1</div>
+                    <div class="aspect-square rounded-xl bg-moss-500 text-white flex items-center justify-center text-sm font-number font-medium">2</div>
+                    <!-- 當前題目 -->
+                    <div class="aspect-square rounded-xl bg-surface-50 border-2 border-clay-500 text-clay-600 flex items-center justify-center text-sm font-number font-bold ring-4 ring-clay-100">3</div>
+                    <!-- 未作答 -->
+                    <div class="aspect-square rounded-xl bg-surface-200 text-ink-600 flex items-center justify-center text-sm font-number font-medium">4</div>
+                    <div class="aspect-square rounded-xl bg-surface-200 text-ink-600 flex items-center justify-center text-sm font-number font-medium">5</div>
+                    <div class="aspect-square rounded-xl bg-surface-200 text-ink-600 flex items-center justify-center text-sm font-number font-medium">6</div>
+                    <div class="aspect-square rounded-xl bg-surface-200 text-ink-600 flex items-center justify-center text-sm font-number font-medium">7</div>
+                    <div class="aspect-square rounded-xl bg-surface-200 text-ink-600 flex items-center justify-center text-sm font-number font-medium">8</div>
+                    <div class="aspect-square rounded-xl bg-surface-200 text-ink-600 flex items-center justify-center text-sm font-number font-medium">9</div>
+                    <div class="aspect-square rounded-xl bg-surface-200 text-ink-600 flex items-center justify-center text-sm font-number font-medium">10</div>
+                </div>
+
+                <div class="w-full bg-surface-200 rounded-full h-2 mb-2 overflow-hidden">
+                    <div class="bg-moss-500 h-2 rounded-full" style="width: 20%"></div>
+                </div>
+                <p class="text-xs text-ink-600 text-center font-number">進度 2/10</p>
+            </div>
+        </aside>
+
+        <!-- 右側：主要作答區 -->
+        <main class="flex-grow flex flex-col max-w-3xl">
+            <!-- 頂部操作 -->
+            <div class="flex justify-between items-center mb-6">
+                <button class="flex items-center gap-2 text-ink-600 hover:text-clay-500 smooth-transition font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    返回課程
+                </button>
+                <div class="flex items-center gap-2 text-mustard-500 bg-mustard-500/10 px-3 py-1 rounded-lg text-sm font-bold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>積分 +5</span>
+                </div>
+            </div>
+
+            <!-- 題目卡片 -->
+            <div class="bg-surface-50 rounded-3xl shadow-soft border border-surface-200 p-8 md:p-10 relative overflow-hidden">
+                <!-- 裝飾色塊 -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-clay-100 rounded-bl-[100px] -z-0 opacity-50"></div>
+
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="bg-clay-500 text-white px-3 py-1 rounded-lg text-sm font-bold tracking-wider font-number">Q3</span>
+                        <span class="text-ink-600 text-sm font-medium">選擇正確的答案</span>
+                    </div>
+                    
+                    <h3 class="text-2xl leading-loose font-medium text-ink-900 mb-10">
+                        小明有 <span class="inline-block bg-surface-200 px-2 py-0.5 rounded-lg font-number mx-1 text-clay-600">3/4</span> 塊披薩，小華給了他 <span class="inline-block bg-surface-200 px-2 py-0.5 rounded-lg font-number mx-1 text-clay-600">1/8</span> 塊披薩。<br>請問小明現在總共有幾塊披薩？
+                    </h3>
+
+                    <!-- 4個選項區域 (增加為4題) -->
+                    <div class="grid grid-cols-1 gap-4">
+                        <!-- 選項 A -->
+                        <label class="block group cursor-pointer relative">
+                            <input type="radio" name="answer" class="peer sr-only">
+                            <div class="w-full p-5 border-2 border-surface-200 bg-white rounded-2xl smooth-transition 
+                                        peer-checked:border-clay-500 peer-checked:bg-clay-100/50 
+                                        hover:border-clay-500/30 flex items-center gap-5">
+                                <div class="w-10 h-10 rounded-xl bg-surface-100 text-ink-600 flex items-center justify-center font-number font-bold text-lg group-hover:bg-clay-100 peer-checked:bg-clay-500 peer-checked:text-white smooth-transition">
+                                    A
+                                </div>
+                                <span class="text-xl font-number text-ink-900 font-medium">7/8</span>
+                            </div>
+                        </label>
+
+                        <!-- 選項 B -->
+                        <label class="block group cursor-pointer relative">
+                            <input type="radio" name="answer" class="peer sr-only">
+                            <div class="w-full p-5 border-2 border-surface-200 bg-white rounded-2xl smooth-transition 
+                                        peer-checked:border-clay-500 peer-checked:bg-clay-100/50 
+                                        hover:border-clay-500/30 flex items-center gap-5">
+                                <div class="w-10 h-10 rounded-xl bg-surface-100 text-ink-600 flex items-center justify-center font-number font-bold text-lg group-hover:bg-clay-100 peer-checked:bg-clay-500 peer-checked:text-white smooth-transition">
+                                    B
+                                </div>
+                                <span class="text-xl font-number text-ink-900 font-medium">4/12</span>
+                            </div>
+                        </label>
+
+                        <!-- 選項 C -->
+                        <label class="block group cursor-pointer relative">
+                            <input type="radio" name="answer" class="peer sr-only">
+                            <div class="w-full p-5 border-2 border-surface-200 bg-white rounded-2xl smooth-transition 
+                                        peer-checked:border-clay-500 peer-checked:bg-clay-100/50 
+                                        hover:border-clay-500/30 flex items-center gap-5">
+                                <div class="w-10 h-10 rounded-xl bg-surface-100 text-ink-600 flex items-center justify-center font-number font-bold text-lg group-hover:bg-clay-100 peer-checked:bg-clay-500 peer-checked:text-white smooth-transition">
+                                    C
+                                </div>
+                                <span class="text-xl font-number text-ink-900 font-medium">1/2</span>
+                            </div>
+                        </label>
+
+                        <!-- 選項 D -->
+                        <label class="block group cursor-pointer relative">
+                            <input type="radio" name="answer" class="peer sr-only">
+                            <div class="w-full p-5 border-2 border-surface-200 bg-white rounded-2xl smooth-transition 
+                                        peer-checked:border-clay-500 peer-checked:bg-clay-100/50 
+                                        hover:border-clay-500/30 flex items-center gap-5">
+                                <div class="w-10 h-10 rounded-xl bg-surface-100 text-ink-600 flex items-center justify-center font-number font-bold text-lg group-hover:bg-clay-100 peer-checked:bg-clay-500 peer-checked:text-white smooth-transition">
+                                    D
+                                </div>
+                                <span class="text-xl font-number text-ink-900 font-medium">5/8</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部操作列 -->
+            <div class="mt-8 flex items-center justify-between">
+                <button class="px-6 py-3 rounded-2xl text-ink-600 font-medium hover:bg-surface-200 smooth-transition">
+                    上一題
+                </button>
+                <button class="bg-clay-500 text-white px-8 py-3.5 rounded-2xl font-bold tracking-wide hover:bg-clay-600 smooth-transition shadow-lg shadow-clay-500/30 flex items-center gap-2">
+                    確認答案
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

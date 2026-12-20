@@ -1,0 +1,56 @@
+body {
+    background-image: radial-gradient(#D5CEC0 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+.smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.hover-lift:hover { transform: translateY(-4px); }
+
+/* 自訂捲軸 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D5CEC0; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #9E9A93; }
+
+/* SPA 視圖切換與過場動畫 */
+.view-section { 
+    display: none; 
+    opacity: 0;
+    transform: scale(0.98);
+    width: 100%;
+}
+
+.view-section.active { 
+    display: flex; /* 使用 flex 適應佈局 */
+    animation: fadeInScale 0.25s cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+}
+
+.view-section.fade-out {
+    display: flex;
+    position: absolute; /* 防止淡出時佔用空間推擠其他元素 */
+    top: 2rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    pointer-events: none; /* 防止點擊干擾 */
+    animation: fadeOut 0.15s cubic-bezier(0.4, 0.0, 1, 1) forwards;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}

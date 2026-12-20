@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 364" width="1200" height="364" role="img" aria-labelledby="title desc">
+  <title id="title">MathFold V2 · 數學摺頁</title>
+  <desc id="desc">五年級數學練習。沿對角線分開 5 × 4 公分的長方形，兩個三角形各占一半。</desc>
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.9" fill="#D7D1C7"/>
+    </pattern>
+    <pattern id="squares" width="58" height="58" patternUnits="userSpaceOnUse">
+      <path d="M0 58V0H58" stroke="#263C34" opacity=".35" stroke-width="2.2" fill="none"/>
+    </pattern>
+    <clipPath id="page"><rect width="1200" height="364" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#page)">
+    <rect width="1200" height="364" fill="#F4F1EB"/>
+    <path d="M710 0H1200V364H550Z" fill="url(#dots)"/>
+    <path d="M1130 0H1200V70Z" fill="#D08870"/>
+    <path d="M1130 0L1200 70H1130Z" fill="#E5D8C9"/>
+  </g>
+  <g font-family="'Segoe UI','Microsoft JhengHei','PingFang TC',sans-serif" fill="#253B35">
+    <g transform="translate(66 55)">
+      <path d="M0 0H26L46 20V46H0Z" fill="#253B35"/>
+      <path d="M26 0V20H46Z" fill="#D08870"/>
+      <path d="M7 36L19 24V36Z" fill="#F4F1EB"/>
+    </g>
+    <text x="132" y="90" font-size="35" font-weight="700" letter-spacing="6">數學摺頁</text>
+    <text x="57" y="226" font-family="Georgia,'Times New Roman',serif" font-size="113" font-weight="bold" letter-spacing="-5">MathFold</text>
+    <g transform="translate(622 151) rotate(-7)">
+      <rect width="82" height="50" rx="14" fill="#A44F35"/>
+      <text x="41" y="36" font-size="33" font-weight="700" fill="#FFF9EE" text-anchor="middle">V2</text>
+    </g>
+    <text x="65" y="300" font-size="33" font-weight="600" letter-spacing="1" fill="#435B51">小學數學練習　·　逐題解析　·　AI 導師</text>
+  </g>
+  <!-- Two congruent right triangles, drawn at 58 units per cm. -->
+  <g transform="translate(824 54)" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(14 -12)">
+      <path d="M0 0H290V232Z" fill="#EDB69D" stroke="#AB593D" stroke-width="3"/>
+      <path d="M0 0H290V232Z" fill="url(#squares)"/>
+    </g>
+    <path d="M0 0V232H290Z" fill="#A7BDA1" stroke="#253B35" stroke-width="4"/>
+    <path d="M0 0V232H290Z" fill="url(#squares)"/>
+    <path d="M0 210H22V232" fill="none" stroke="#253B35" stroke-width="3"/>
+    <g stroke="#53635B" stroke-width="2.5" fill="none">
+      <path d="M-42 0H-26M-34 0V61M-34 171V232M-42 232H-26"/>
+      <path d="M0 252V268M0 260H87M203 260H290M290 252V268"/>
+    </g>
+    <g font-family="Georgia,serif" font-size="35" font-weight="bold" font-style="italic" fill="#253B35" text-anchor="middle">
+      <text x="145" y="274">5 cm</text>
+      <text transform="translate(-24 116) rotate(-90)">4 cm</text>
+      <text x="98" y="174" font-size="58">?</text>
+    </g>
+    <g fill="#253B35">
+      <circle r="6"/><circle cy="232" r="6"/><circle cx="290" cy="232" r="6"/>
+    </g>
+  </g>
+</svg>

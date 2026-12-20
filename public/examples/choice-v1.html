@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學數學 - 選擇題練習</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-white': '#F9F8F6',
+                        'oat': '#F2EFE9',
+                        'sand': '#EBE6DF',
+                        'terracotta': '#C27A62',
+                        'terracotta-hover': '#B36D56',
+                        'charcoal': '#333333',
+                        'charcoal-light': '#555555',
+                        'sage': '#8A9A86',
+                    },
+                    fontFamily: {
+                        sans: ['"Microsoft YaHei"', 'PingFang TC', '"Noto Sans TC"', 'sans-serif'],
+                        number: ['Inter', 'Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 避免按鈕點擊時的藍色高光，保持乾淨 */
+        button, input {
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 自訂平滑過渡 */
+        .smooth-transition {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-warm-white text-charcoal font-sans antialiased min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- 頂部導航 / 狀態列 -->
+    <header class="w-full max-w-3xl flex justify-between items-center mb-12">
+        <div class="flex items-center gap-2 text-charcoal-light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="text-sm font-medium tracking-wide cursor-pointer hover:text-terracotta smooth-transition">返回首頁</span>
+        </div>
+        <div class="text-sm font-medium bg-oat px-4 py-1.5 rounded-sm border border-sand">
+            綜合訓練 <span class="text-terracotta ml-1 font-number">3/10</span>
+        </div>
+    </header>
+
+    <!-- 核心內容區塊 -->
+    <main class="w-full max-w-2xl bg-white/40 backdrop-blur-sm rounded-md border border-sand p-8 md:p-12">
+        
+        <!-- 題目區域 -->
+        <div class="mb-10">
+            <h2 class="text-xs text-sage font-bold tracking-widest uppercase mb-3">Question</h2>
+            <p class="text-xl md:text-2xl leading-relaxed font-medium text-charcoal">
+                小明有 <span class="font-number font-semibold mx-1">3/4</span> 塊披薩，小華給了他 <span class="font-number font-semibold mx-1">1/8</span> 塊披薩。<br>請問小明現在總共有幾塊披薩？
+            </p>
+        </div>
+
+        <!-- 選項區域 -->
+        <div class="space-y-4">
+            <!-- 選項 A -->
+            <label class="block group cursor-pointer relative">
+                <input type="radio" name="answer" class="peer sr-only">
+                <div class="w-full p-5 border border-sand bg-warm-white rounded-md smooth-transition 
+                            peer-checked:border-terracotta peer-checked:bg-orange-50/50 
+                            hover:border-terracotta/40 flex items-center gap-4">
+                    <div class="w-7 h-7 rounded-sm border border-sand flex items-center justify-center text-sm font-number text-charcoal-light peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta smooth-transition">
+                        A
+                    </div>
+                    <span class="text-lg font-number">7/8</span>
+                </div>
+            </label>
+
+            <!-- 選項 B -->
+            <label class="block group cursor-pointer relative">
+                <input type="radio" name="answer" class="peer sr-only">
+                <div class="w-full p-5 border border-sand bg-warm-white rounded-md smooth-transition 
+                            peer-checked:border-terracotta peer-checked:bg-orange-50/50 
+                            hover:border-terracotta/40 flex items-center gap-4">
+                    <div class="w-7 h-7 rounded-sm border border-sand flex items-center justify-center text-sm font-number text-charcoal-light peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta smooth-transition">
+                        B
+                    </div>
+                    <span class="text-lg font-number">4/12</span>
+                </div>
+            </label>
+
+            <!-- 選項 C -->
+            <label class="block group cursor-pointer relative">
+                <input type="radio" name="answer" class="peer sr-only">
+                <div class="w-full p-5 border border-sand bg-warm-white rounded-md smooth-transition 
+                            peer-checked:border-terracotta peer-checked:bg-orange-50/50 
+                            hover:border-terracotta/40 flex items-center gap-4">
+                    <div class="w-7 h-7 rounded-sm border border-sand flex items-center justify-center text-sm font-number text-charcoal-light peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta smooth-transition">
+                        C
+                    </div>
+                    <span class="text-lg font-number">1/2</span>
+                </div>
+            </label>
+        </div>
+
+        <!-- 底部操作按鈕 -->
+        <div class="mt-12 flex justify-end">
+            <button class="bg-terracotta text-white px-8 py-3 rounded-sm font-medium tracking-wide hover:bg-terracotta-hover smooth-transition focus:ring-2 focus:ring-terracotta/30 focus:outline-none">
+                確認答案
+            </button>
+        </div>
+    </main>
+
+</body>
+</html>

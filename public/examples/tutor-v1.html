@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學數學 - AI 導師解題</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-white': '#F9F8F6',
+                        'oat': '#F2EFE9',
+                        'sand': '#EBE6DF',
+                        'ochre': '#C9964A',
+                        'charcoal': '#333333',
+                        'charcoal-light': '#555555',
+                        'sage': '#8A9A86',
+                        'sage-light': '#E8EBE6',
+                    },
+                    fontFamily: {
+                        sans: ['"Microsoft YaHei"', 'PingFang TC', '"Noto Sans TC"', 'sans-serif'],
+                        number: ['Inter', 'Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        button, input { -webkit-tap-highlight-color: transparent; }
+        .smooth-transition { transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-oat text-charcoal font-sans antialiased min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- 頂部導航 -->
+    <header class="w-full max-w-4xl flex justify-between items-center mb-8">
+        <div class="flex items-center gap-2 text-charcoal-light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="text-sm font-medium tracking-wide cursor-pointer hover:text-ochre smooth-transition">返回首頁</span>
+        </div>
+        <div class="flex items-center gap-2 text-sm font-medium text-sage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            AI 導師模式
+        </div>
+    </header>
+
+    <!-- 核心佈局：雙欄/上下對話式 -->
+    <main class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- 左側：題目與學生思考區 -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+            <!-- 題目卡片 -->
+            <div class="bg-warm-white rounded-md border border-sand p-6 shadow-sm">
+                <h2 class="text-xs text-charcoal-light font-bold tracking-widest uppercase mb-3">題目</h2>
+                <p class="text-lg leading-relaxed font-medium">
+                    哥哥買了一台腳踏車，原價是 <span class="font-number">2400</span> 元。現在商店打 <span class="font-number">8</span> 折，請問哥哥實際上花了多少元？
+                </p>
+            </div>
+
+            <!-- 學生輸入區 -->
+            <div class="bg-warm-white rounded-md border border-sand p-6 shadow-sm flex flex-col h-full">
+                <h2 class="text-xs text-charcoal-light font-bold tracking-widest uppercase mb-3">我的思考過程</h2>
+                <textarea class="w-full bg-transparent border-none resize-none focus:ring-0 focus:outline-none text-base leading-relaxed text-charcoal placeholder-sand/80 flex-grow" rows="4" placeholder="例如：我覺得應該是 2400 減掉 8..."></textarea>
+                <div class="mt-4 flex justify-end">
+                    <button class="bg-ochre text-white px-6 py-2 rounded-sm text-sm font-medium tracking-wide hover:bg-yellow-700 smooth-transition">
+                        請 AI 老師幫忙
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右側：AI 解析區 -->
+        <div class="lg:col-span-7 bg-sage-light/50 backdrop-blur-sm rounded-md border border-sage/30 p-8 flex flex-col">
+            <div class="flex items-center gap-3 mb-6 border-b border-sage/20 pb-4">
+                <div class="w-8 h-8 rounded-full bg-sage flex items-center justify-center text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                </div>
+                <span class="text-sage font-medium tracking-wide">AI 導師的引導</span>
+            </div>
+
+            <!-- AI 回應內容 (Markdown 渲染風格) -->
+            <div class="prose prose-p:leading-loose prose-p:text-charcoal prose-strong:text-sage font-sans text-base">
+                <p>你好！這題其實不難，我們一步一步來看看：</p>
+                <p>首先，我們要知道<strong>「打 8 折」</strong>是什麼意思？<br>
+                打 8 折就代表只要付原價的 <span class="font-number">80%</span> (也就是 <span class="font-number">8/10</span> 或 <span class="font-number">0.8</span>)。</p>
+                
+                <div class="bg-warm-white/80 p-4 rounded-sm border-l-4 border-sage my-4">
+                    <p class="m-0 font-number text-lg text-center">2400 × 0.8 = ?</p>
+                </div>
+
+                <p><strong>步驟 1：</strong><br>
+                我們可以先把 <span class="font-number">2400</span> 乘以 <span class="font-number">8</span>：<br>
+                <span class="font-number">24 × 8 = 192</span>，所以 <span class="font-number">2400 × 8 = 19200</span></p>
+
+                <p><strong>步驟 2：</strong><br>
+                因為是乘以 <span class="font-number">0.8</span>（有一位小數），所以我們把剛剛算出來的 <span class="font-number">19200</span> 去掉一個零：<br>
+                <span class="font-number">1920</span></p>
+
+                <p>所以哥哥實際上花了 <strong>1920 元</strong>！你剛剛是不是想成減法了呢？折扣通常是乘法喔。</p>
+            </div>
+
+            <!-- 底部回饋 -->
+            <div class="mt-auto pt-8 flex items-center justify-between">
+                <span class="text-sm text-charcoal-light">這個解釋清楚嗎？</span>
+                <div class="flex gap-2">
+                    <button class="px-4 py-1.5 border border-sage/50 text-sage hover:bg-sage hover:text-white rounded-sm text-sm smooth-transition">很清楚</button>
+                    <button class="px-4 py-1.5 border border-sand text-charcoal-light hover:bg-white rounded-sm text-sm smooth-transition">還有點不懂</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

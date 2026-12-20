@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f4f1eb">
+    <meta name="description" content="試做五年級數學，逐題看解析，體驗 AI 導師的分步提示與學習報告。">
+    <title>MathFold · 數學摺頁｜互動體驗</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23253b35' d='M3 2h24l18 18v26H3z'/%3E%3Cpath fill='%23d08870' d='M27 2v18h18z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./demo.css">
+    <script defer src="./lessons.js"></script>
+    <script defer src="./demo.js"></script>
+</head>
+<body>
+    <header>
+        <div class="wrap mast">
+            <button data-go="home" class="brand" aria-label="MathFold 練習首頁">
+                <svg viewBox="0 0 44 46" width="36" aria-hidden="true">
+                    <path d="M2 1H25L42 18V45H2Z" fill="#253B35"/>
+                    <path d="M25 1V18H42Z" fill="#D08870"/>
+                    <path d="M9 36L21 24V36Z" fill="#F4F1EB"/>
+                </svg>
+                MathFold
+            </button>
+            <span class="badge">DEMO</span>
+            <nav aria-label="主選單">
+                <button data-go="home">練習首頁</button>
+                <button data-go="tutor">AI 導師</button>
+                <button data-go="reports">學習報告</button>
+            </nav>
+            <button class="help" data-go="help" aria-label="體驗說明">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.1-1.5 2.5M12 17h.01"/></svg>
+                <span>體驗說明</span>
+            </button>
+        </div>
+    </header>
+    <main class="wrap" id="app" tabindex="-1">
+        <noscript>請啟用 JavaScript 以開始練習。</noscript>
+    </main>
+    <footer class="wrap">
+        <span>MathFold V2　·　數學摺頁</span>
+        <span id="storage-note">練習紀錄只保留在此瀏覽器</span>
+    </footer>
+    <dialog aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
